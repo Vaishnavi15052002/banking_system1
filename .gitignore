@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual env
+venv/
+env/
+.venv/
+
+# PyCharm
+.idea/
+*.iml
+
+# Byte-compiled / caches
+*.pyc
+.Python
+
+# Allure / test result folders (if any)
+allure-results/
+allure-report/
+
+# VS Code (if present)
+.vscode/

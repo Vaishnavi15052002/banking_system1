@@ -1,0 +1,55 @@
+# ==================== LOGIN SCREEN ====================
+def show_login():
+    login_frame = tk.Frame(root, bg=COLORS['bg'])
+    login_frame.pack(expand=True, fill='both')
+
+    tk.Label(login_frame, text='🏦 SBI BANK Login', font=FONTS['title'], bg=COLORS['bg'], fg=COLORS['primary']).pack(
+        pady=20)
+
+    # Optional: show current user if exists
+    if current_user:
+        tk.Label(login_frame,
+                 text=f"Logged in as: {current_user['first_name']} {current_user['last_name']} ({current_user['role'].title()})",
+                 font=FONTS['subheading'], bg=COLORS['bg'], fg=COLORS['secondary']).pack(pady=10)
+
+    form_frame = CardFrame(login_frame)
+    form_frame.pack(padx=150, pady=20, fill='x')
+
+    tk.Label(form_frame, text='Email:', font=FONTS['subheading'], bg=COLORS['card'], fg=COLORS['text']).grid(row=0,
+                                                                                                             column=0,
+                                                                                                             sticky='w',
+                                                                                                             padx=20,
+                                                                                                             pady=10)
+    email_entry = ModernEntry(form_frame, placeholder='Enter email', width=35)
+    email_entry.grid(row=0, column=1, padx=20, pady=10)
+
+    tk.Label(form_frame, text='Password:', font=FONTS['subheading'], bg=COLORS['card'], fg=COLORS['text']).grid(row=1,
+                                                                                                                column=0,
+                                                                                                                sticky='w',
+                                                                                                                padx=20,
+                                                                                                                pady=10)
+    password_entry = ModernEntry(form_frame, placeholder='Enter password', show='*', width=35)
+    password_entry.grid(row=1, column=1, padx=20, pady=10)
+
+    # -------- LOGIN FUNCTION --------
+    def login():
+        global current_user
+        email = email_entry.get_value()
+        password = password_entry.get_value()
+
+        if not email or not password:
+            messagebox.showwarning('Validation Error', 'Please enter both email and password!')
+            return
+
+        user = db.authenticate_user(email, password)
+        if not user:
+            messagebox.showerror('Login Failed', 'Invalid credentials!')
+            return
+
+        current_user = user
+        messagebox.showinfo('Login Success', f'Welcome, {user["first_name"]} ({user["role"].title()})!')
+        login_frame.destroy()
+        show_main_app()
+        refresh_accounts()
+
+    ModernButton(form_frame, text='✅ Login', command=login, style='success').grid(row=2, column=1, pady=20,

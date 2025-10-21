@@ -1,0 +1,19 @@
+def refresh_accounts():
+    for row in tree.get_children():
+        tree.delete(row)
+    try:
+        if current_user['role'] == 'admin':
+            data = db.get_accounts()
+        else:
+            data = [db.get_account_by_id(current_user['account_id'])]
+
+        for acc in data:
+            tree.insert('', 'end', values=(
+                acc['account_id'],
+                acc['account_number'],
+                f"{acc['first_name']} {acc['last_name']}",
+                acc['account_type'].upper(),
+                f"₹{acc['balance']:,.2f}"
+            ))
+    except Exception as e:
+        messagebox.showerror('Error', f'Failed to load accounts:\n{str(e)}')

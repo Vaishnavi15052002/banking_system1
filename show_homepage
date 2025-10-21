@@ -1,0 +1,17 @@
+def show_homepage():
+    homepage_frame = tk.Frame(root, bg=COLORS['bg'])
+    homepage_frame.pack(expand=True, fill='both')
+
+    tk.Label(homepage_frame, text='🏦 Welcome to SBI BANK', font=FONTS['title'], bg=COLORS['bg'],
+             fg=COLORS['primary']).pack(pady=50)
+
+    tk.Label(homepage_frame, text='Please login or register to continue', font=FONTS['subheading'], bg=COLORS['bg'],
+             fg=COLORS['text']).pack(pady=20)
+
+    button_frame = tk.Frame(homepage_frame, bg=COLORS['bg'])
+    button_frame.pack(pady=20)
+
+    ModernButton(button_frame, text='✅ Login', command=lambda: [homepage_frame.destroy(), show_login()],
+                 style='success').pack(side='left', padx=20)
+    ModernButton(button_frame, text='📝 Register', command=lambda: [homepage_frame.destroy(), show_registration()],
+                 style='secondary').pack(side='right', padx=20)

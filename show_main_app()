@@ -1,0 +1,69 @@
+def show_main_app():
+    # ==================== STYLE ====================
+    style = ttk.Style()
+    style.theme_use('clam')
+
+    style.configure('TNotebook', background=COLORS['bg'], borderwidth=0)
+    style.configure('TNotebook.Tab',
+                    background=COLORS['light'],
+                    foreground=COLORS['text'],
+                    padding=[20, 10],
+                    font=FONTS['subheading'])
+    style.map('TNotebook.Tab',
+              background=[('selected', COLORS['secondary'])],
+              foreground=[('selected', COLORS['white'])],
+              expand=[('selected', [1, 1, 1, 1])])
+
+    style.configure('Treeview',
+                    background=COLORS['white'],
+                    foreground=COLORS['text'],
+                    rowheight=30,
+                    fieldbackground=COLORS['white'],
+                    borderwidth=0,
+                    font=FONTS['body'])
+    style.configure('Treeview.Heading',
+                    background=COLORS['primary'],
+                    foreground=COLORS['white'],
+                    relief='flat',
+                    font=FONTS['subheading'])
+    style.map('Treeview.Heading',
+              background=[('active', COLORS['secondary'])])
+    style.map('Treeview',
+              background=[('selected', COLORS['secondary'])],
+              foreground=[('selected', COLORS['white'])])
+
+    # ==================== LOGOUT BUTTON ====================
+    def logout():
+        global current_user
+        current_user = None
+        for widget in root.winfo_children():
+            widget.destroy()
+        show_login()
+
+    top_frame = tk.Frame(root, bg=COLORS['bg'])
+    top_frame.pack(fill='x')
+    ModernButton(top_frame, text='🚪 Logout', command=logout, style='danger').pack(side='right', padx=20, pady=10)
+
+    # ==================== NOTEBOOK & FRAMES ====================
+    notebook = ttk.Notebook(root)
+    notebook.pack(expand=True, fill='both', padx=10, pady=10)
+
+    home_frame = tk.Frame(notebook, bg=COLORS['bg'])
+    cust_frame = tk.Frame(notebook, bg=COLORS['bg'])
+    txn_frame = tk.Frame(notebook, bg=COLORS['bg'])
+    transfer_frame = tk.Frame(notebook, bg=COLORS['bg'])
+    history_frame = tk.Frame(notebook, bg=COLORS['bg'])
+
+    notebook.add(home_frame, text='  📊 Dashboard  ')
+    notebook.add(cust_frame, text='  👤 Add Customer  ')
+    notebook.add(txn_frame, text='  💰 Transactions  ')
+    notebook.add(transfer_frame, text='  🔄 Transfer  ')
+    notebook.add(history_frame, text='  📜 History  ')
+
+    # ========== DASHBOARD ==========
+    create_dashboard()
+    create_customer_form()
+    create_transaction_form()
+    create_transfer_form()
+    create_history_view()
+    refresh_accounts()
