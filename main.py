@@ -26,11 +26,11 @@ tree = None
 history_tree = None
 
 root = tk.Tk()
-root.title("🏦 SBI BANK")
+root.title("🏦 Ascendion Bank")
 root.geometry("1100x750")
 root.configure(bg=COLORS['bg'])
 
-# ==================== WIDGETS ====================
+# WIDGETS
 class ModernButton(tk.Button):
     def __init__(self, parent, text, command=None, style='primary', **kwargs):
         color = COLORS.get(style, COLORS['primary'])
@@ -85,7 +85,7 @@ class CardFrame(tk.Frame):
 def show_login():
     login_frame = tk.Frame(root, bg=COLORS['bg'])
     login_frame.pack(expand=True, fill='both')
-    tk.Label(login_frame, text='🏦 SBI BANK Login', font=FONTS['title'], bg=COLORS['bg'], fg=COLORS['primary']).pack(pady=50)
+    tk.Label(login_frame, text='🏦 Ascendion bank Login', font=FONTS['title'], bg=COLORS['bg'], fg=COLORS['primary']).pack(pady=50)
     form_frame = CardFrame(login_frame)
     form_frame.pack(padx=150, pady=20, fill='x')
 
@@ -100,7 +100,7 @@ def show_login():
     def login():
         global current_user
         email = email_entry.get_value()
-        password = password_entry.get_value()
+        password = password_entry.get_value()                                                                #input validation
         if not email or not password:
             messagebox.showwarning('Error', 'Please enter both email and password!')
             return
@@ -150,7 +150,7 @@ def show_main_app():
     def refresh_accounts():
         for row in tree.get_children():
             tree.delete(row)
-        data = db.get_accounts()
+        data = db.get_accounts()                                       #list data fetch from the db
         for acc in data:
             tree.insert('', 'end', values=(acc['account_id'], acc['account_number'], f"{acc['first_name']} {acc['last_name']}", acc['account_type'], f"₹{acc['balance']:,}"))
 
@@ -183,7 +183,7 @@ def show_main_app():
 
         ModernButton(form, text="➕ Add Customer", command=add_customer, style='success').grid(row=3,column=1,pady=20, sticky='e')
 
-    # ---------- Transaction Form ----------
+    # Transaction Form abstarction.
     def create_transaction_form():
         form = CardFrame(txn)
         form.pack(padx=50,pady=30, fill='x')

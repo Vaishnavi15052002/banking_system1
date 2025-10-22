@@ -3,9 +3,7 @@ DROP DATABASE IF EXISTS bankdb;
 CREATE DATABASE bankdb;
 USE bankdb;
 
--- =======================
 -- Customers table
--- =======================
 CREATE TABLE customers (
     customer_id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(50),

@@ -13,10 +13,7 @@ def get_connection():
         database="bankdb"
     )
 
-
-# =========================
 # Customer and Account Functions
-# =========================
 
 # Create a new customer
 def create_customer(fname, lname, email, phone, acc_type):
@@ -75,10 +72,7 @@ def update_balance(account_id, new_balance):
         cursor.close()
         conn.close()
 
-
-# =========================
 # Transaction Functions
-# =========================
 
 def record_transaction(account_id, txn_type, amount):
     """Record a single transaction"""
@@ -131,11 +125,7 @@ def process_transaction(account_id, txn_type, amount):
     # Record transaction
     record_transaction(account_id, txn_type, amount)
 
-
-
-# =========================
 # User Functions
-# =========================
 
 def authenticate_user(email, password):
     conn = get_connection()
@@ -161,10 +151,7 @@ def get_account_by_id(account_id):
     conn.close()
     return acc
 
-
-# =========================
 # Transfer Function
-# =========================
 
 def transfer(from_account_id, to_account_id, amount):
     """Transfer money between two accounts with transaction records."""
